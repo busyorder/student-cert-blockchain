@@ -1,0 +1,124 @@
+* {
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+/* ===== Background ===== */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #6366f1, #0ea5e9, #020617);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Wrapper ===== */
+.login-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* ===== Card ===== */
+.login-card {
+  width: 380px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 36px 32px;
+  border-radius: 16px;
+  box-shadow: 0 25px 45px rgba(0,0,0,0.25);
+  text-align: center;
+  animation: fadeIn 0.7s ease;
+  position: relative;
+}
+
+/* Accent line */
+.login-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, #4f46e5, #0ea5e9);
+  border-radius: 16px 16px 0 0;
+}
+
+/* ===== Headings ===== */
+.login-card h2 {
+  margin: 0;
+  color: #020617;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 8px 0 26px;
+  font-size: 14px;
+  color: #475569;
+}
+
+/* ===== Inputs ===== */
+.input-group input {
+  width: 100%;
+  padding: 13px 15px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  border: 1px solid #c7d2fe;
+  font-size: 14px;
+  background: #f8fafc;
+  transition: all 0.25s ease;
+}
+
+.input-group input::placeholder {
+  color: #94a3b8;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #6366f1;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.25);
+}
+
+/* ===== Button ===== */
+.login-card button {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, #4f46e5, #2563eb);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+}
+
+.login-card button:hover {
+  background: linear-gradient(135deg, #4338ca, #1d4ed8);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(79,70,229,0.4);
+}
+
+/* ===== Error ===== */
+.error {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* ===== Animation ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

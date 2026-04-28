@@ -1,0 +1,103 @@
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+.registerPage{
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+
+}
+
+.registerCard{
+
+background:white;
+padding:40px;
+width:350px;
+
+border-radius:12px;
+
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+
+text-align:center;
+
+}
+
+.registerCard h2{
+
+margin-bottom:5px;
+
+}
+
+.subtitle{
+
+color:gray;
+margin-bottom:25px;
+
+}
+
+.registerCard input{
+
+width:100%;
+padding:12px;
+margin-bottom:15px;
+
+border-radius:6px;
+border:1px solid #ddd;
+
+font-size:14px;
+
+}
+
+.registerCard input:focus{
+
+outline:none;
+border:1px solid #007bff;
+
+}
+
+.registerCard button{
+
+width:100%;
+padding:12px;
+
+background:#007bff;
+color:white;
+
+border:none;
+border-radius:6px;
+
+font-size:15px;
+font-weight:bold;
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+.registerCard button:hover{
+
+background:#0056b3;
+
+}
+
+.loginText{
+
+margin-top:15px;
+font-size:14px;
+
+}
+
+.loginText span{
+
+color:#007bff;
+cursor:pointer;
+font-weight:bold;
+
+}

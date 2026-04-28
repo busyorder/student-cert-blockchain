@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>College Admin Portal</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f172a;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+}
+
+.card{
+background:#1e293b;
+padding:40px;
+width:340px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-bottom:12px;
+border:none;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#3b82f6;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.switch{
+text-align:center;
+margin-top:12px;
+cursor:pointer;
+color:#93c5fd;
+}
+
+.error{
+color:#f87171;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2 id="title">College Admin Login</h2>
+
+<input id="college" placeholder="College Name">
+
+<input id="email" placeholder="Admin Email">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="submitForm()">Submit</button>
+
+<p id="error" class="error"></p>
+
+<p class="switch" onclick="toggleMode()">
+Switch to Register
+</p>
+
+</div>
+
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+getFirestore,
+doc,
+setDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+// ---------------- FIREBASE CONFIG ----------------
+
+const firebaseConfig = {
+
+apiKey: "YOUR_API_KEY",
+authDomain: "YOUR_PROJECT.firebaseapp.com",
+projectId: "YOUR_PROJECT_ID",
+storageBucket: "YOUR_PROJECT.appspot.com",
+messagingSenderId: "XXXX",
+appId: "XXXX"
+
+};
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const db = getFirestore(app);
+
+
+// ---------------- MODE ----------------
+
+let mode="login";
+
+window.toggleMode=function(){
+
+const title=document.getElementById("title");
+const switchText=document.querySelector(".switch");
+
+if(mode==="login"){
+
+mode="register";
+title.innerText="College Admin Register";
+switchText.innerText="Switch to Login";
+
+}else{
+
+mode="login";
+title.innerText="College Admin Login";
+switchText.innerText="Switch to Register";
+
+}
+
+};
+
+
+// ---------------- AUTH STATE ----------------
+
+onAuthStateChanged(auth,(user)=>{
+
+if(user){
+
+window.location.href="/";
+
+}
+
+});
+
+
+// ---------------- SUBMIT ----------------
+
+window.submitForm=async function(){
+
+const college=document.getElementById("college").value.trim();
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value.trim();
+const error=document.getElementById("error");
+
+error.innerText="";
+
+
+try{
+
+if(mode==="register"){
+
+const cred=await createUserWithEmailAndPassword(auth,email,password);
+
+const uid=cred.user.uid;
+
+await setDoc(doc(db,"colleges",uid),{
+
+collegeName:college,
+adminEmail:email,
+createdAt:new Date()
+
+});
+
+alert("Registration Successful");
+
+}else{
+
+await signInWithEmailAndPassword(auth,email,password);
+
+}
+
+}catch(err){
+
+error.innerText=err.message;
+
+}
+
+};
+
+</script>
+
+</body>
+</html>
